@@ -1,10 +1,10 @@
-// マークダウンのマニュアルを site/index.html に変換するビルドスクリプト（依存パッケージなし）
+// マークダウンのマニュアルを index.html に変換するビルドスクリプト（依存パッケージなし）
 // 使い方: node build.mjs
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, statSync } from "node:fs";
 import { basename } from "node:path";
 
 const SRC = "RS826plus_運用マニュアル.md";
-const OUT = "site/index.html";
+const OUT = "index.html";
 const MD_NAME = basename(SRC);
 const mdSizeKB = Math.round(statSync(SRC).size / 1024);
 
@@ -257,7 +257,5 @@ ${html.join("\n")}
 </html>
 `;
 
-mkdirSync("site", { recursive: true });
 writeFileSync(OUT, page);
-copyFileSync(SRC, `site/${MD_NAME}`);
 console.log(`wrote ${OUT}`);

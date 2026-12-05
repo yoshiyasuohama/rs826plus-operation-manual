@@ -30,7 +30,7 @@ Synology RackStation RS826+ を安全に運用するための実務マニュア�
 
 ## Web 版の機能
 
-`site/index.html` をブラウザで開くと、Web 版のマニュアルを読めます。
+`index.html` をブラウザで開くと、Web 版のマニュアルを読めます。
 
 - **目次**：左側に常に表示されます。読んでいる章を示し、見出しで絞り込めます（`/` キーで検索欄に移動）
 - **チェックリスト**：チェックした状態がブラウザに保存されます。章ごとに進み具合を表示します
@@ -45,15 +45,14 @@ Synology RackStation RS826+ を安全に運用するための実務マニュア�
 ├── README.md                     このファイル
 ├── .gitignore                    コミットしないファイルの指定
 ├── .gitattributes                改行コード（LF）と自動生成ファイルの指定
-├── RS826plus_運用マニュアル.md     マニュアル本体（編集するのはこのファイル）
-├── img/
-│   └── network-overview.svg      5.1 の構成図
-├── build.mjs                     Markdown から Web 版を作るスクリプト
-└── site/                         Web 版（公開するフォルダ）
-    ├── index.html                build.mjs が自動で作る
-    ├── RS826plus_運用マニュアル.md  build.mjs が自動でコピーする（ダウンロード用）
-    ├── style.css
-    └── script.js
+├── .nojekyll                     GitHub Pages で Markdown を変換させない（空ファイル。ダウンロード用に .md をそのまま配信する）
+├── RS826plus_運用マニュアル.md     マニュアル本体（編集するのはこのファイル。ダウンロードボタンもこれを渡す）
+├── index.html                    Web 版（build.mjs が自動で作る）
+├── style.css                     Web 版の見た目
+├── script.js                     Web 版の動き（目次・チェックリスト・印刷）
+├── build.mjs                     Markdown から index.html を作るスクリプト
+└── img/
+    └── network-overview.svg      5.1 の構成図
 ```
 
 ## 更新のしかた
@@ -65,10 +64,10 @@ Synology RackStation RS826+ を安全に運用するための実務マニュア�
    node build.mjs
    ```
 
-3. `site/` フォルダに `index.html` と Markdown のコピーができます。両方をコミットしてください
+3. `index.html` が作り直されます。Markdown と一緒にコミットしてください
 
 > [!IMPORTANT]
-> `site/index.html` と `site/RS826plus_運用マニュアル.md` は自動で作られるファイルです。直接編集せず、元の Markdown を編集してから `node build.mjs` を実行してください。見た目を変える場合は `site/style.css` と `site/script.js` を編集します。
+> `index.html` は自動で作られるファイルです。直接編集せず、Markdown を編集してから `node build.mjs` を実行してください。見た目を変える場合は `style.css` と `script.js` を編集します。
 
 ### Markdown の書き方の決まり
 
@@ -88,10 +87,11 @@ Synology RackStation RS826+ を安全に運用するための実務マニュア�
 
 ## GitHub Pages で公開する
 
-GitHub Pages で公開できるフォルダは、リポジトリのルートか `docs/` だけです。`site/` を公開するには、次のどちらかにします。
+`index.html` がリポジトリのいちばん上にあるので、追加の設定なしで公開できます。
 
-- **GitHub Actions を使う**：リポジトリの Settings → Pages → Source で「GitHub Actions」を選び、`site/` をアップロードするワークフローを追加します
-- **フォルダ名を変える**：`site/` を `docs/` に変え、`build.mjs` の出力先（`site/`）も `docs/` に書き換えます。そのうえで Settings → Pages で `docs/` フォルダを選びます
+1. リポジトリの Settings → Pages を開きます
+2. Source で「Deploy from a branch」を選び、ブランチ（例：`main`）とフォルダ `/ (root)` を選んで保存します
+3. 数分後に `https://<ユーザー名>.github.io/<リポジトリ名>/` でマニュアルが開けます
 
 Web 版は Google Fonts から Noto Sans JP を読み込みます。インターネットにつながっていない環境では、パソコンに入っている日本語フォントで表示されます。
 
