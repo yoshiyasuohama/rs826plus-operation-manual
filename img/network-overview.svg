@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="net-title net-desc" font-family="'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, sans-serif">
+  <title id="net-title">社内ネットワークの構成イメージ</title>
+  <desc id="net-desc">インターネットからの着信は境界のファイアウォールで原則すべて拒否する。リモート利用者は VPN でファイアウォールに接続する。社内LANでは、許可リストに登録した管理者端末だけが RS826+ の DSM 管理画面に HTTPS で接続し、利用者 PC は SMB でファイル共有を使う。</desc>
+  <defs>
+    <marker id="net-arrow-black" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#000"/>
+    </marker>
+    <marker id="net-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#36c"/>
+    </marker>
+  </defs>
+
+  <!-- インターネット -->
+  <rect x="60" y="24" width="220" height="52" rx="26" fill="#f8f9fa" stroke="#a2a9b1"/>
+  <g transform="translate(108 50)" fill="none" stroke="#54595d" stroke-width="1.4">
+    <circle r="9"/>
+    <ellipse rx="4" ry="9"/>
+    <path d="M-9 0h18"/>
+  </g>
+  <text x="182" y="55" text-anchor="middle" font-size="15" font-weight="700" fill="#000">インターネット</text>
+
+  <!-- 着信（拒否） -->
+  <line x1="170" y1="76" x2="170" y2="146" stroke="#000" stroke-width="1.5" marker-end="url(#net-arrow-black)"/>
+  <circle cx="170" cy="111" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <path d="M165 106l10 10M175 106l-10 10" stroke="#000" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="192" y="106" font-size="12" fill="#54595d">グローバル IPv4 / IPv6 宛ての着信</text>
+  <text x="192" y="124" font-size="12" font-weight="700" fill="#000">境界で原則すべて拒否</text>
+
+  <!-- ファイアウォール / UTM -->
+  <rect x="60" y="150" width="220" height="64" rx="10" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="170" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#000">ファイアウォール / UTM</text>
+  <text x="170" y="198" text-anchor="middle" font-size="12" fill="#54595d">着信の遮断・VPN の終端</text>
+
+  <!-- リモート利用者 -->
+  <rect x="540" y="150" width="220" height="64" rx="10" fill="#fff" stroke="#a2a9b1"/>
+  <text x="650" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#000">リモート利用者</text>
+  <text x="650" y="198" text-anchor="middle" font-size="12" fill="#54595d">社外から接続</text>
+
+  <!-- VPN -->
+  <line x1="538" y1="182" x2="284" y2="182" stroke="#36c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#net-arrow-blue)"/>
+  <text x="411" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#36c">VPN（WireGuard / IPsec 等）</text>
+  <text x="411" y="202" text-anchor="middle" font-size="11" fill="#54595d">リモートアクセスは VPN 経由のみ</text>
+
+  <!-- ファイアウォール ↔ 社内LAN -->
+  <line x1="170" y1="214" x2="170" y2="270" stroke="#000" stroke-width="1.5"/>
+
+  <!-- 社内LAN -->
+  <rect x="40" y="270" width="720" height="230" rx="14" fill="#f8f9fa" stroke="#a2a9b1"/>
+  <circle cx="170" cy="270" r="3.5" fill="#000"/>
+  <text x="60" y="300" font-size="14" font-weight="700" fill="#000">社内LAN</text>
+  <text x="60" y="320" font-size="12" fill="#54595d">管理用 VLAN と業務用ネットワークを分ける</text>
+
+  <!-- 管理者端末 -->
+  <rect x="80" y="340" width="210" height="60" rx="10" fill="#fff" stroke="#a2a9b1"/>
+  <text x="185" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#000">管理者端末</text>
+  <text x="185" y="386" text-anchor="middle" font-size="12" fill="#54595d">許可リストに登録した IP</text>
+
+  <!-- 利用者 PC -->
+  <rect x="80" y="420" width="210" height="60" rx="10" fill="#fff" stroke="#a2a9b1"/>
+  <text x="185" y="446" text-anchor="middle" font-size="14" font-weight="700" fill="#000">利用者 PC</text>
+  <text x="185" y="466" text-anchor="middle" font-size="12" fill="#54595d">業務用ネットワーク</text>
+
+  <!-- RS826+ -->
+  <rect x="510" y="356" width="220" height="104" rx="10" fill="#fff" stroke="#36c" stroke-width="2"/>
+  <g transform="translate(540 380)" fill="none" stroke="#36c" stroke-width="1.4">
+    <rect x="-12" y="-7" width="24" height="14" rx="2"/>
+    <path d="M-7 0h3M-1 0h3M5 0h2"/>
+  </g>
+  <text x="630" y="386" text-anchor="middle" font-size="16" font-weight="700" fill="#000">RS826+</text>
+  <text x="620" y="412" text-anchor="middle" font-size="12" fill="#000">内部 IPv4 / IPv6</text>
+  <text x="620" y="434" text-anchor="middle" font-size="11" fill="#54595d">1GbE × 4（管理用・業務用で分離可）</text>
+
+  <!-- 管理アクセス -->
+  <line x1="290" y1="370" x2="506" y2="390" stroke="#36c" stroke-width="2" marker-end="url(#net-arrow-blue)"/>
+  <text x="398" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#36c">DSM 管理（HTTPS）</text>
+
+  <!-- 業務アクセス -->
+  <line x1="290" y1="450" x2="506" y2="430" stroke="#000" stroke-width="1.5" marker-end="url(#net-arrow-black)"/>
+  <text x="398" y="464" text-anchor="middle" font-size="12" fill="#000">ファイル共有（SMB）</text>
+</svg>
